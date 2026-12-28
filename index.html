@@ -229,8 +229,8 @@ const filt=l=>(!FL.islem||l.islem==FL.islem)&&(!FL.tur||l.tur==FL.tur)&&(!FL.ilc
 const tYer=(t,ay='; ')=>Object.entries(t.b).map(([i,m])=>esc(i+': '+(m.length?m.join(', '):'bütün mahalleler'))).join(ay);
 const tOz=t=>`${t.islem} ${t.tur.toLocaleLowerCase('tr')}${t.odalar.length?', '+t.odalar.join(' ya da '):''}`;
 const tFi=t=>t.min&&t.max?kis(t.min)+' – '+kis(t.max)+' TL':t.max?'En çok '+kis(t.max)+' TL':t.min?'En az '+kis(t.min)+' TL':'Fiyat belirtilmedi';
-// veritabanında talep güncelleme izni açılınca true olacak
-const T_DUZ=false;
+// talep düzenleme düğmesi
+const T_DUZ=true;
 const tBas=t=>`${t.islem} ${t.tur=='Ticari'?'iş yeri':t.tur.toLocaleLowerCase('tr')} aranıyor`;
 // listede en çok 4 mahalle yazılır, gerisi sayıyla
 const tKis=t=>Object.entries(t.b).map(([i,m])=>`<div><b>${esc(i)}</b>${m.length?': '+esc(m.slice(0,4).join(', '))+(m.length>4?` ve ${m.length-4} mahalle daha`:''):', bütün mahalleler'}</div>`).join('');
